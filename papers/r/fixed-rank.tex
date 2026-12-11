@@ -1,0 +1,278 @@
+\section{The fifth Whitney number in every dimension}\label{sec:rankfive}
+
+The preceding computation counts all coefficients for one arrangement.
+Here I count one coefficient for all dimensions. A basis of a rank-five
+flat gives a binary matrix with five rows. However many coordinates the
+ambient space has, a column of that matrix has only 31 possible nonzero
+values. Grouping coordinate positions that have equal columns is what
+makes a formula in arbitrary dimension possible.
+
+K\"uhne showed that for fixed \(d\),
+\(b_d(\A_n)\) is a linear combination of second-kind Stirling numbers
+\(\St{n+1}{k}\) with \(d+1\leq k\leq 2^d\) \cite[Theorem~1.4]{kuhne}.
+Chroman and Singhal computed the rank-four formula
+\cite[Theorem~1.4]{chroman}.
+
+\begin{theorem}\label{thm:rankfive}
+For every \(n\geq1\),
+\[
+  b_5(\A_n)=\sum_{k=6}^{32} c_{5,k}\St{n+1}{k},
+\]
+where, writing \((a)_j=a(a-1)\cdots(a-j+1)\) and \((a)_0=1\),
+\[
+ c_{5,k}=\frac1{5760}\sum_{m=k}^{32} A_m(m-1)_{k-1}.
+\]
+The nonzero integers \(A_m\) are given in Table~\ref{tab:coefficients}.
+Equivalently, \(b_5(\A_n)=\frac1{5760}\sum_{m=1}^{32} A_m m^n\).
+At \(n=10\) this gives \(b_5(\A_{10})=4{,}069{,}629{,}234{,}363\).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{The power coefficients for the fifth Whitney number, multiplied by 5760.
+Every omitted coefficient is zero.}
+\label{tab:coefficients}
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+\(m\) & \(A_m\) & \(m\) & \(A_m\) & \(m\) & \(A_m\) \\
+\midrule
+1 & 8140 & 8 & 248180 & 15 & -17040 \\
+2 & -45980 & 9 & -131265 & 16 & -10560 \\
+3 & 130320 & 10 & 131425 & 17 & 255 \\
+4 & -230080 & 11 & -179652 & 18 & 4905 \\
+5 & 225930 & 12 & 81372 & 20 & 1840 \\
+6 & -26538 & 13 & 11700 & 24 & -840 \\
+7 & -216580 & 14 & 14420 & 32 & 48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(n\geq5\), the signed coefficient of \(q^{n-5}\) is \(-b_5(\A_n)\).
+The sum vanishes for \(n<5\).
+
+\subsection{A finite sum for each Stirling coefficient}
+
+Let \(d\geq1\) and \(U=\{0,1\}^d\setminus\{0\}\). For a spanning support
+\(S\subseteq U\), define
+\[
+  P(S)=\{\alpha\in\Q^d : u^{\mathsf T}\alpha\in\{0,1\}\text{ for every }u\in S\},
+  \qquad
+  w(S)=\frac{|\mu(S)|}{B_{\mathrm{ord}}(S)}.
+\]
+Here \(\mu(S)\) is the bottom-to-top M\"obius number of the lattice of flats of
+the linear matroid on \(P(S)\setminus\{0\}\), and \(B_{\mathrm{ord}}(S)\) is
+the number of ordered bases of that matroid. Putting any \(d\) independent vectors of
+\(S\) into the rows of \(Q\) gives an invertible pivot matrix. Under this change,
+\(\alpha\mapsto Q\alpha\) maps \(P(S)\) injectively into \(\{0,1\}^d\).
+The coordinate vectors belong to \(P(S)\), so its nonzero vectors span
+\(\Q^d\).
+
+\begin{lemma}\label{lem:support}
+For \(d+1\leq k\leq 2^d\), the coefficient of \(\St{n+1}{k}\) is
+\begin{equation}\label{eq:support}
+  c_{d,k}=(k-1)!
+   \sum_{\substack{S\subseteq U,\ |S|=k-1\\\spanof(S)=\Q^d}} w(S).
+\end{equation}
+It is a nonnegative integer and satisfies
+\[
+  c_{d,k}\leq\frac{(2^d-1)_{k-1}}{d!},
+  \qquad (a)_j=a(a-1)\cdots(a-j+1),\quad (a)_0=1 .
+\]
+\end{lemma}
+
+\begin{proof}
+The matroid of the arrangement has the nonzero binary normals in dimension
+\(n\) as its ground set. For each rank-\(d\) flat, write an ordered basis
+of its normals as the rows of a matrix \(M\), and let \(S\) be the
+nonzero column support of \(M\). It spans \(\Q^d\) because \(M\) has full
+row rank. The map \(\alpha\mapsto\alpha^{\mathsf T}M\) is injective and
+identifies \(P(S)\setminus\{0\}\) with all the normals in the flat. It
+preserves dependencies. In particular, \(B_{\mathrm{ord}}(S)\) counts
+the ordered bases of the flat. Summing \(w(S)\) over these matrices
+counts each flat with its absolute M\"obius weight. These are precisely
+the terms of \(b_d(\A_n)\).
+
+Adjoin a zero column at coordinate \(n+1\). Equality of columns now gives a
+partition of \([n+1]\), with the block containing \(n+1\) assigned to zero.
+An invertible change of row basis preserves this partition. Thus every
+flat contributing to a fixed partition contributes through all of its
+ordered bases, and its combined weight is the integer \(|\mu(S)|\).
+For a fixed partition with \(k\) blocks, a spanning \(S\) of size \(k-1\)
+can be assigned bijectively to its other blocks in \((k-1)!\) ways.
+Every such assignment yields one matrix with that partition. The total
+weight over the assignments is \eqref{eq:support}, which depends only on \(k\). Summing over the
+\(\St{n+1}{k}\) possible partitions gives the Stirling expansion. The
+usable values of \(k\) satisfy \(d\leq k-1\leq 2^d-1\).
+
+The broken-circuit theorem gives \(|\mu(S)|\) as the number of unordered
+bases containing no broken circuit \cite[Proposition~7.4.5]{bjorner}.
+Here a broken circuit is obtained by deleting the least element of a
+circuit in a fixed total order. Hence \(w(S)\leq1/d!\).
+The number of assignments to the nonzero blocks is at most
+\((2^d-1)_{k-1}\), which proves the bound.
+\end{proof}
+
+\subsection{Direct enumeration by greedy bases}\label{sec:direct}
+
+Order \(U\) by the integer encodings of its vectors. A spanning support
+has a unique greedy basis \(u_1<\cdots<u_d\), obtained by scanning its
+vectors in this order and keeping each vector that increases the rank.
+For a prescribed increasing basis, a vector outside it is optional precisely
+when it lies in the span of those prescribed basis vectors that precede
+it. Indeed, selecting such a vector leaves the greedy basis unchanged.
+Selecting any other vector would add an undesired pivot. The independent
+\(d\)-subsets of \(U\) therefore index disjoint families of spanning
+supports, each formed by taking its prescribed basis and a subset of its
+optional vectors.
+
+In a family let \(Q\) have the prescribed vectors as rows. Start with
+all nonzero \(y\in\{0,1\}^d\), which represent the candidates
+\(\alpha=Q^{-1}y\). Including an optional \(u\) intersects this candidate
+set with the condition \(u^{\mathsf T}Q^{-1}y\in\{0,1\}\).
+The recursion branches on inclusion and exclusion. If an optional
+column admits every remaining candidate at a node, it also admits every
+candidate below that node. For \(j\) such columns grouped together, the
+choices adding \(i\) columns have multiplicity \(\binom ji\).
+The implementation checks the total multiplicity at every support size
+against the sum of the unrestricted binomial counts over all prescribed
+bases.
+
+For each surviving set \(T\) of candidates \(y\), enumerate its unordered
+bases. If \(I\subseteq T\) is a basis and \(y\in T\setminus I\), the
+fundamental circuit of \(y\) in \(I\cup\{y\}\) contains \(y\) and precisely
+the members of \(I\) with nonzero coefficients in its basis expansion.
+The basis \(I\) is free of broken circuits exactly when no \(y\) is the
+least member of its fundamental circuit. The implementation tabulates
+the externally active points for each ambient basis once and tests for
+intersection with \(T\). If \(a\) bases pass and \(b\) unordered bases are
+present, Lemma~\ref{lem:support} gives a weight of \(a/(d!b)\).
+
+For \(d\leq5\), these tests can use exact arithmetic in \(\F_{17}\).
+For a binary square matrix of order \(r\), bordering the sign matrix
+and applying Hadamard's inequality gives the determinant bound
+\((r+1)^{(r+1)/2}/2^r\). For \(r\leq5\) this is strictly below \(7\),
+so binary ranks and the dependence tests in the fundamental circuits
+are preserved. To test an optional column, for \(e\in\{0,1\}\) use
+\[
+  \det\begin{pmatrix}Q&y\\u^{\mathsf T}&e\end{pmatrix}
+  =\det(Q)(e-u^{\mathsf T}Q^{-1}y).
+\]
+This is a binary determinant of order at most six and its absolute
+value is less than \(17\). Its vanishing in \(\F_{17}\) therefore
+characterizes the required rational equality.
+
+For support size \(s\), let \(H_s(a,b)\) be the number of spanning supports
+with the indicated pair of basis counts. The direct certificate stores
+these integer histograms. Its replay evaluates
+\[
+  c_{d,s+1}=\frac{s!}{d!}\sum_{a,b} H_s(a,b)\frac{a}{b}
+\]
+using exact rational arithmetic. At rank five, the sum of the histogram
+counts is \(2{,}146{,}917{,}161\) and there are 128 distinct pairs
+\((a,b)\). The rank-four calculation covers \(31{,}462\) spanning supports.
+
+\subsection{Enumeration by closed supports}\label{sec:closed}
+
+For \(\alpha\in\Q^d\), put
+\(E(\alpha)=\{u\in U : u^{\mathsf T}\alpha\in\{0,1\}\}\).
+The closure of a spanning support \(S\) is
+\(C(S)=\bigcap_{\alpha\in P(S)}E(\alpha)\).
+It satisfies \(P(C(S))=P(S)\), so \(w(S)\) is constant on the supports
+with a given closure. All full-rank closed sets arise by intersecting
+the masks \(E(\alpha)\) obtained from \(Q\alpha=y\), where \(Q\) has rows
+from an independent \(d\)-subset of \(U\) and \(y\in\{0,1\}^d\).
+Every generator is closed because its defining \(\alpha\) is compatible
+with it. Conversely a spanning \(S\) contains some such pivot basis
+\(Q\), so all of \(P(S)\) appears among the generated functionals.
+The code tests compatibility with the integer adjugate of \(Q\).
+Starting with \(U\), it takes intersections and retains those of full rank.
+The rank restriction preserves every path to a full-rank intersection.
+
+Let \(L\) be the lattice of spans of subsets of \(U\), ordered by inclusion,
+and put \(h(W)=\mu_L(W,\Q^d)\) for \(W\in L\). Generate \(L\) by
+successively adjoining independent vectors, storing each span by its
+mask \(W\cap U\). The determinant bound in Section~\ref{sec:direct}
+permits these binary rank tests in \(\F_7\). For a closed \(C\), choose a
+pivot of \(C\) and put \(T=QP(C)\setminus\{0\}\). The pivot preserves
+the local matroid. The signed sum over all subsets of \(T\cap W\) is
+\(\mathbf 1_{T\cap W=\varnothing}\). Also, \(|T\cap W|^d\) counts
+ordered \(d\)-tuples lying in \(W\). In each case, sorting the objects by
+span and inverting at the top gives
+\[
+  \mu(C)=\sum_{\substack{W\in L\\T\cap W=\varnothing}}h(W),
+  \qquad
+  B_{\mathrm{ord}}(C)=\sum_{W\in L}h(W)|T\cap W|^d .
+\]
+For the first equality, the signed sum of spanning subsets is the
+top M\"obius number by the Whitney subset formula. For the second,
+a spanning \(d\)-tuple is an ordered basis.
+
+On the poset of full-rank closed supports, compute \(\lambda\) via
+\(w(C)=\sum_{D\supseteq C}\lambda(D)\), processing larger supports
+first. In summing \(w(C(S))\) over full-rank matrices, the contribution
+of \(\lambda(C)\) is then counted once for every spanning column sequence
+from \(C\cup\{0\}\). Inversion over \(L\) counts these sequences by span,
+giving
+\begin{equation}\label{eq:powers}
+  b_d(\A_n)=
+  \sum_{\substack{C\text{ full-rank}\\ C\text{ closed}}}
+  \lambda(C)\sum_{W\in L} h(W)\bigl(1+|C\cap W|\bigr)^n .
+\end{equation}
+The action of permuting the \(d\) coordinates preserves these sums.
+The code enumerates orbit representatives. For a representative \(C\),
+the recursion counts each orbit of strict supersets with multiplicity equal
+to the number of its distinct labeled members that contain \(C\). The final sum multiplies each representative's
+contribution by the size of its orbit. In ranks four and five there
+are 399 and \(46{,}439\) closed-support orbits and 117 and \(1{,}788\)
+members of \(L\), respectively.
+
+Equation~\eqref{eq:powers} gives a power expansion
+\(\sum_{m=1}^{2^d}a_m m^n\). Since
+\(m^n=\sum_{k=1}^{m}(m-1)_{k-1}\St{n+1}{k}\), the Stirling coefficient
+is \(\sum_{m=k}^{2^d}(m-1)_{k-1}a_m\).
+The identity counts assignments to \(m\) colors with a fixed color
+for the block of the extra label. The Stirling expansion is unique,
+as the matrix of evaluations at successive \(n\) is triangular with
+unit diagonal.
+
+The only divisions needed to form the weights and perform the two
+inversions are by ordered-basis counts \(B_{\mathrm{ord}}\). Each count is
+at most \(31^5\) for \(d\leq5\), so it is invertible modulo each of the
+following primes. The program computes
+the power coefficients modulo the four primes \(2^{61}-a\) with
+\(a\in\{1,31,45,229\}\). The verifier checks their primality using
+factorizations of \(p-1\) and witnesses of order \(p-1\). It converts
+to Stirling residues and uses the first two primes to recover the integer
+vector. This lift is unique because Lemma~\ref{lem:support} gives
+\(0\leq c_{5,k}\leq31!/120<2^{106}\), and the product of the two
+primes exceeds \(2^{106}\). The other two primes check every lifted entry.
+
+\subsection{Checks in fixed dimension and comparison with asymptotics}
+
+The two programs use the ordered-basis reduction of Lemma~\ref{lem:support}.
+They compute its weights by different algorithms, and neither uses the
+dimension-ten field totals. Both reproduce all twelve Stirling coefficients
+obtained by converting the rank-four power formula of Chroman and Singhal
+\cite[Theorem~1.4]{chroman}. At rank five they agree on all 27 entries.
+Evaluating the vector in dimensions five through nine gives
+\(3485\), \(510524\), \(37769977\), \(2076831708\), and \(96834110730\),
+in agreement with the polynomials tabulated in \cite[Table~2]{chroman}.
+The first three values here come from the earlier polynomials of
+Kamiya, Takemura, and Terao \cite[Lemma~5.3]{kamiya}.
+The leading-term estimate of Zuev and Bludov
+\cite[Theorem~22]{zuev} specializes to
+\[
+  b_5(\A_n)=\frac{32^n}{120}-\frac{7}{48}24^n+O(23^n).
+\]
+In the finite power expansion this fixes the coefficients at bases
+24 through 32, and therefore fixes the nine Stirling entries at
+\(24\leq k\leq32\). The two computed vectors agree with those values.
+
+
+The next surviving base in Table~\ref{tab:coefficients} is 20. Thus the
+exact formula gives the refinement
+\[
+ b_5(\A_n)=\frac{32^n}{120}-\frac7{48}24^n+\frac{23}{72}20^n+O(18^n).
+\]
+The coefficient \(23/72\) comes from \(A_{20}=1840\), and the largest
+remaining base in the finite expansion is 18.

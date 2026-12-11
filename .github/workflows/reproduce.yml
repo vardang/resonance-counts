@@ -1,0 +1,15 @@
+name: Reproduce the resonance tables
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Verify release files
+        run: sha256sum --check SHA256SUMS
+      - name: Reconstruct the manuscript tables
+        run: python3 -B resonance/review.py quick --source papers/r
+      - name: Derive the small-support polynomials from rational flats
+        run: python3 -B resonance/check_small_flats.py

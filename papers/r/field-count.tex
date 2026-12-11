@@ -1,0 +1,334 @@
+\section{Good reduction at the seven primes}\label{sec:reduction}
+
+A prime is good if reduction modulo \(p\) preserves the ranks of all
+subsets of normals. Call \(x\in\F_p^n\) zero-sum-free if
+\(\sum_{i\in I}x_i\ne0\) for every nonempty \(I\subseteq\{1,\ldots,n\}\).
+For a good prime, the finite-field method gives
+\begin{equation}\label{eq:ff}
+ \chi_n(p)=\#\{x\in\F_p^n:\ x\text{ is zero-sum-free}\}.
+\end{equation}
+Inclusion--exclusion assigns each set \(S\) of hyperplanes a term
+\((-1)^{|S|}p^{n-\rank(S)}\). At a good prime these
+exponents are the real intersection dimensions. Grouping by intersections
+gives the characteristic polynomial \cite[Theorem~2.2]{athanasiadis}.
+Chroman and Singhal used the zero-sum-free interpretation in their
+dimension-nine calculation \cite[\S\S2--3]{chroman}.
+
+\begin{lemma}\label{lem:good}
+The primes \(269,277,281,293,307,311,313\) are good for \(\A_{10}\).
+\end{lemma}
+\begin{proof}
+For a binary matrix \(B\) of order ten, form a sign matrix of order
+eleven by bordering \(J-2B\) with a leading row and column of ones,
+where \(J\) is the all-ones matrix. Subtracting the leading row from
+all other rows gives determinant \((-2)^{10}\det B\).
+The complete absolute determinant spectrum for sign matrices of order
+eleven, normalized by \(2^{10}\), has maximum 320 and omits each
+of the seven primes \cite[preprint, \S6, Table~2]{orrick}.
+Since \(2\cdot269>320\), no nonzero determinant of a binary basis is
+divisible by any of these primes. Every independent set of normals
+extends to a basis, because the normals include the standard basis.
+If a set has rank \(r\) over \(\Q\), all of its minors of order
+\(r+1\) vanish over the integers. Thus reduction cannot increase its
+rank. The basis extension gives the opposite inequality.
+\end{proof}
+
+\section{Counting zero-sum-free lists}\label{sec:count}
+
+\subsection{A subset-sum identity}
+
+For example take the unsigned prefix \((1,1)\) modulo five. Its subset
+sums, including the empty sum, are \(0,1,1,2\). Exactly two residues occur
+once. There are also two admissible sign choices, \((1,1)\) and
+\((-1,-1)\). Each admits two final entries, \(1,2\) in the first case
+and \(3,4\) in the second. Thus this prefix accounts for four ordered
+three-entry lists. Reanchoring the empty subset explains this agreement
+between multiplicities and sign choices in any dimension.
+
+Fix an odd prime \(p\). Prefixes with a zero coordinate cannot occur in
+a zero-sum-free list. For each pair \(\{v,-v\}\) of nonzero residues,
+fix one representative, and let \(w=(w_1,\ldots,w_9)\) be an ordered
+prefix of representatives. For \(I\subseteq[9]=\{1,\ldots,9\}\)
+write \(s_I=\sum_{i\in I}w_i\). Let \(C(w)\) be the missing residues of
+the multiset \((s_I)_{I\subseteq[9]}\) and \(U(w)\) those attained
+exactly once. Write \(c=|C|\) and \(u=|U|\). For \(J\subseteq[9]\), change
+the signs in \(J\). The sum indexed by \(I\) in the new prefix is
+\(s_{I\mathbin{\triangle}J}-s_J\), where \(\triangle\) is symmetric
+difference. The new prefix is zero-sum-free precisely when the original
+sum \(s_J\) occurs just once. Thus there are \(u\) good sign choices.
+Distinct sign choices give distinct lists because \(w_i\ne-w_i\) for
+every \(i\). For each good signed prefix, the last coordinate can be any of the \(c\)
+residues outside the negatives of its subset sums. The sign change
+translates the multiset of sums, so \(c\) is the same for all sign choices.
+It follows that an unsigned prefix multiset with multiplicities
+\(m_1,\ldots,m_s\) contributes
+\begin{equation}\label{eq:weight}
+ \frac{9!}{\prod_i m_i!}\,u(w)c(w)
+\end{equation}
+to the count in \eqref{eq:ff}. The multinomial counts orders and the
+singleton factor already counts signs.
+
+\subsection{Cyclic gaps and orbit weights}
+
+Put \(h=(p-1)/2\). The unsigned nonzero magnitudes form the cyclic
+group \(\F_p^\times/\{\pm1\}\) of order \(h\). Take discrete logarithms
+in this group. Multiplying by a common nonzero scalar translates all
+logs. Scalar multiplication permutes the residues and hence preserves
+\(u\) and \(c\). Choosing the prescribed signed representatives afterward
+can flip individual signs, which translates the subset sums by the
+identity above and again preserves \(u\) and \(c\). For each support of \(s\) distinct
+magnitudes, place its multiplicities in their cyclic order. Anchor
+immediately before a smallest gap and translate the anchor to log zero.
+The result is a list of positive gaps summing to \(h\), including the
+closing gap. The multiplicities travel with their support points.
+
+If \(k\) gaps are smallest and the decorated support has stabilizer
+of size \(t\), its orbit contains \(h/t\) translates. It contributes
+\(k/t\) distinct normalized lists, since the stabilizer acts freely on
+the \(k\) anchors. Give each such list weight \(h/k\), multiplied by
+\eqref{eq:weight}. The resulting sum counts the whole orbit, including
+when there are ties or periodic supports. The implementation multiplies
+the weights by \(\operatorname{lcm}(1,\ldots,9)=2520\) to use integer
+arithmetic.
+
+\subsection{Bitsets and pruning}
+
+The initial sets for the empty prefix are \(C=\F_p\setminus\{0\}\)
+and \(U=\{0\}\). Appending a representative \(v\) gives
+\begin{equation}\label{eq:bitsets}
+ C'=C\cap(C+v),\qquad
+ U'=(U\cap(C+v))\ \dot\cup\ ((U+v)\cap C).
+\end{equation}
+Each new residue multiplicity is the sum of its old value and its
+shifted value. It is zero if both terms vanish and one if exactly one
+term is one and the other vanishes. This proves \eqref{eq:bitsets}.
+Complementing a subset of the current prefix reflects its sum in the
+sense \(x\mapsto \sum_i w_i-x\). That reflection preserves \(C\) and
+\(U\). Together with translation by \(v\) it exchanges the two
+singleton terms in \eqref{eq:bitsets}. The last prefix update therefore
+uses one rotated bitset to obtain both \(|C'|\) and
+\(|U'|=2|U\cap(C+v)|\).
+
+If \(U\) is empty it stays empty. If there are \(\ell\) prefix coordinates
+left and \(|C|\le\ell\), the branch also contributes zero. Indeed,
+for \(v\ne0\) a set invariant under translation by \(v\) over \(\F_p\)
+is empty or the entire field. The missing set is proper because the
+empty subset represents zero. Each update therefore removes at least
+one missing residue until the set is empty.
+
+The worker stores \(C\) and \(U\) in limbs of 64 bits. To read residue
+\(x\) after translation by \(v\), it reads bit \(p-v+x\) from two
+consecutive copies of the \(p\) bits. In both updates, each translated
+mask is intersected with an old mask, so the padding bits stay zero.
+For \(p\le383\), put \(h=(p-1)/2\le191\). Disjointness of \(U\) and
+\(C\) gives \(uc\le\lfloor p^2/4\rfloor\). The total scaled score is
+bounded by \(2520h^9\lfloor p^2/4\rfloor<2^{96}\), since the total scaled
+unsigned prefix mass is \(2520h^9\). All shard scores and masses use
+128-bit integers. A leaf summand is bounded by
+\(2520\lfloor p^2/4\rfloor<2^{27}\), and accumulation over at most
+\(h\) candidate gaps is bounded by \(2^{35}\). Multinomial weights and
+their sum are at most \(9^9<2^{29}\). A gap-composition counter for a
+fixed sum and number of gaps counts at most \(\binom{190}{8}<2^{47}\)
+compositions. The code accumulates the unweighted tail in 64 bits. It casts the
+multinomial to an unsigned 128-bit integer before multiplying it by the
+group order and the tail. In the independent mass calculation it casts
+the composition count before multiplying by the group order and the sum
+of multinomial weights.
+
+\section{The first three support sizes}\label{sec:small}
+
+Write \(N_s(p)\) for the contribution of prefixes with \(s\) distinct
+unsigned magnitudes. For the three smallest support sizes, the following
+formulas apply to primes in the indicated ranges.
+\begin{align}
+ N_1(p)&=(p-1)(p-10) &&(p>9), \label{eq:n1}\\
+ N_2(p)&=(p-1)(255p^2-11{,}118p+134{,}472) &&(p>162), \label{eq:n2}\\
+ N_3(p)&=(p-1)(3{,}025p^3-297{,}286p^2
+                  +10{,}741{,}061p-139{,}970{,}738) &&(p>108). \label{eq:n3}
+\end{align}
+For \(s=1\), the nine entries must all have the same sign. Once the
+common value is fixed, there are ten distinct subset sums for \(p>9\).
+This proves \eqref{eq:n1}.
+
+For \(s=2\), normalize one distinguished magnitude to one and write
+the second as \(t\) up to sign. Each unnormalized decorated support
+has two choices of distinguished magnitude, and there are \(h\)
+possible scalings for each normalized pair. This gives a weight \(h/2\).
+Take \(j\) copies of one and \(k=9-j\) copies of \(t\). The subset sums
+are \(i+bt\), with \(0\le i\le j\), \(0\le b\le k\), and grid
+multiplicity \(\binom ji\binom kb\). For \(p>162\) all grid values are
+distinct except when the class of \(t\) equals a reduced ratio \(a/b\ne1\)
+with \(1\le a\le j\) and \(1\le b\le k\). To see this, difference
+two grid entries. Each ratio lies in a distinct class because the
+cross-sums and cross-differences have absolute value at most 162.
+The distinct-grid case contributes \(4(p-G)\) with \(G=(j+1)(k+1)\).
+For an exceptional ratio, the integer grid \(bi+ad\), with
+\(0\le i\le j\) and \(0\le d\le k\), determines the numbers
+\(u_{a,b}\) and \(o_{a,b}\) of singleton and occupied residues. Its
+values lie within an interval of length at most 162. If \(E_{j,k}\)
+is the set of exceptional ratios, summing gives
+\[
+ \frac h2\sum_{j=1}^{8}\binom9j
+ \left[
+   4(h-1-|E_{j,k}|)(p-G)
+   +\sum_{a/b\in E_{j,k}}u_{a,b}(p-o_{a,b})
+ \right].
+\]
+The finite grid sum expands to \eqref{eq:n2}. The supplement
+reproduces its coefficients from the grid multiplicities.
+
+For \(s=3\), partition the nine labeled positions into three nonempty
+blocks with sizes \(a,b,c\), ordered by their least elements. All
+entries within a block must equal the same signed value since opposite
+values would give a zero-sum pair. Use one variable per block and one
+for the last coordinate. The subset-sum normals are all nonzero tuples
+\((i,j,k,\epsilon)\) with \(0\le i\le a\), \(0\le j\le b\),
+\(0\le k\le c\), and \(\epsilon\in\{0,1\}\). They include all four
+unit normals.
+Require the first three variables to be pairwise distinct up to sign
+by adding the normals \(e_i-e_j\) and \(e_i+e_j\) for
+\(1\le i<j\le3\). The sum rows already fit the nonnegative bounds.
+This gives one central rank-four arrangement per partition, whose
+complement counts precisely the assignments inducing that partition.
+
+Every nonzero minor of this arrangement has absolute value at most
+108. To see this, let \(d\) be the number of difference rows in the
+minor. These rows have rank at most two even before restriction to
+the minor's columns, so \(d\le2\). Expanding each difference into two
+signed unit rows leaves at most \(2^d\) subdeterminants of order at
+most \(4-d\). Dividing their columns by the applicable bounds leaves
+entries in \([0,1]\) and a prefactor at most \(abc\le27\).
+Multilinearity bounds the absolute determinant on the unit cube by
+its maximum on binary matrices. The maxima in orders at most
+four, three, and two are bounded by \(3,2,1\), respectively, by bordering
+with a sign row and column as in Lemma~\ref{lem:good} and using
+Hadamard's inequality. The resulting bounds are \(81,108,108\).
+The same conclusion holds for an empty subdeterminant, with determinant
+one. For \(p>108\), every nonzero minor remains nonzero and zero minors
+remain zero. This preserves the rank of every subset of the normals.
+
+There are \(\left\{\begin{smallmatrix}9\\3\end{smallmatrix}\right\}=3025\)
+partitions. Each block polynomial is monic of degree four and has a
+root at one by centrality and nonemptiness. Their sum is consequently
+\((p-1)\) times a cubic with leading coefficient \(3025\). The three
+remaining coefficients are determined by the exact counts
+\[
+\begin{array}{r@{\quad}r}
+ p & N_3(p)\\
+ 269 & 10{,}752{,}003{,}796{,}200\\
+ 277 & 12{,}231{,}766{,}065{,}240\\
+ 281 & 13{,}026{,}465{,}642{,}960 .
+\end{array}
+\]
+The resulting \eqref{eq:n3} also agrees with direct counts at the
+four other production primes and at \(109\) and \(127\). The supplement
+repeats these evaluations by enumerating supports with a distinguished
+magnitude normalized to one, with weight \(h/3\). A second implementation
+uses the signed block variables directly. It fixes the first signed value
+to one by common scaling, tests the subset-sum grid for a nonempty zero,
+and counts last coordinates by the number of residues missing from the
+grid. Each normalized assignment represents \(p-1\) choices of scale.
+
+The supplement also derives \eqref{eq:n1}--\eqref{eq:n3} directly over
+\(\Q\). For each block-size profile it enumerates the proper flats of the
+normal matroid. Primitive integer exterior products identify the spans of
+pairs and triples of normals. The M\"obius recursion gives each proper
+flat's contribution, and the root at one determines the constant term.
+Weighting the resulting polynomial by the number of labeled partitions
+of each profile recovers the three displayed formulas.
+
+\section{Interpolation and checks}\label{sec:interpolation}
+
+Monicity, the number of hyperplanes, the rank-two and rank-three formulas
+of K\"uhne \cite[Theorem~1.5]{kuhne}, and the rank-four formula of
+Chroman and Singhal \cite[Theorem~1.4]{chroman} give the coefficients
+of \(q^{10},\dots,q^6\) as
+\(1,-1023,494252,-146701445,29305672220\). Since the arrangement is
+nonempty and central, \(\chi_{10}(1)=0\), also directly from
+inclusion--exclusion at \(q=1\). Divide the polynomial by \(q-1\)
+and subtract the five leading terms of the quotient, which are fixed
+by the known coefficients. The remainder has degree at most four.
+At each of the first five primes in Table~\ref{tab:fields},
+\(\chi_{10}(p)/(p-1)\) gives one value of the quotient. Interpolating
+the remainder over the rationals and multiplying by \(q-1\) gives
+Theorem~\ref{thm:main}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact ten-dimensional evaluations. The first five rows determine
+the polynomial using the published leading coefficients. The last column
+gives the predictions from those five rows.}
+\label{tab:fields}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Prime & Shards & Count & Held-out prediction\\
+\midrule
+269 & 316 & \(37{,}130{,}049{,}543{,}053{,}162{,}278{,}792\) & \\
+277 & 371 & \(55{,}608{,}075{,}964{,}142{,}531{,}185{,}752\) & \\
+281 & 406 & \(67{,}697{,}873{,}864{,}995{,}163{,}592{,}880\) & \\
+293 & 516 & \(119{,}768{,}203{,}845{,}338{,}869{,}448{,}056\) & \\
+307 & 687 & \(225{,}086{,}679{,}147{,}121{,}885{,}099{,}512\) & \\
+311 & 748 & \(267{,}836{,}287{,}897{,}937{,}211{,}650{,}560\) &
+ \(267{,}836{,}287{,}897{,}937{,}211{,}650{,}560\)\\
+313 & 780 & \(291{,}869{,}904{,}339{,}553{,}952{,}061{,}936\) &
+ \(291{,}869{,}904{,}339{,}553{,}952{,}061{,}936\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For supports of sizes four through nine, the production calculation
+partitions the normalized gap lists by support size, minimum gap,
+and intervals for the second and third gaps. For every shard, a
+separate count of gap compositions determines the total scaled
+weight before pruning. Summing these masses for a fixed support size
+\(s\) must give
+\[
+ 2520\binom{h}{s}s!\left\{\begin{matrix}9\\s\end{matrix}\right\}.
+\]
+The binomial chooses the support and the remaining factor counts
+surjections from the nine labeled positions onto it. The checker
+verifies the interval partition and mass calculation as well as the
+recorded score bounds, integrality, and field receipt digests. This
+independent mass calculation checks the partition of the inputs.
+The values of the subset-sum scores come from the worker receipts. The
+\(3{,}824\) accepted shards used \(37.03\) summed worker-hours. One slow
+shard at each of \(293\) and \(313\) was replayed locally with the
+same executable.
+
+The two held-out primes test the reconstructed polynomial with new
+field counts from the same production worker. The recorded predictions
+agree with both measured field totals in Table~\ref{tab:fields}.
+
+All seven evaluations also give a second route to uniqueness using only
+the first three coefficients. The first two are \(1\) and \(-1023\).
+A rank-two span of normals has an injective projection onto two
+coordinates and therefore contains at most three nonzero binary
+normals. If it contains three, their projections are \((1,0),(0,1)\),
+and \((1,1)\). Injectivity implies that the third normal is the sum of
+the first two, whose supports are disjoint. Conversely, each unordered
+pair of nonzero normals with disjoint supports gives one such span.
+A rank-two span containing \(k\) normals contributes \(k-1\) to the
+unsigned rank-two Whitney number, by the M\"obius recursion. Counting
+pairs gives the correct contribution for \(k=2\) and overcounts by one
+for \(k=3\). Thus the coefficient of \(q^8\) is
+\[
+ \binom{1023}{2}-\frac{3^{10}-2\cdot2^{10}+1}{2}=494252.
+\]
+Two polynomials with these three leading coefficients differ in degree
+at most seven. The seven good-prime values and the value at one force
+their difference to vanish. The supplement reproduces the same
+coefficients by Lagrange interpolation from these eight values.
+
+Three narrow subdomains at \(269\), in
+support sizes seven, eight, and nine, were also checked by testing
+signed prefixes and counting their extensions directly. This
+comparison shares the orbit weights with the production count.
+Direct labeled enumeration gives \(10\) and \(792\) zero-sum-free
+ten-coordinate lists over \(\F_{11}\) and \(\F_{13}\), respectively,
+in agreement with the bitset worker. In dimension nine, field counts at
+\(103,107,109,113,127\) reconstructed the published polynomial and the
+count at \(131\) agreed with its prediction \cite[Theorem~1.3 and Table~1]{chroman}.
+The ordered-basis enumeration below gives the same middle coefficient
+without any finite-field evaluation of \(\chi_{10}\).

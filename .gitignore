@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.aux
+*.fls
+*.fdb_latexmk
+*.out
+*.log
+*.synctex.gz
+/papers/r/main.pdf
+/dist/
+/runs/
