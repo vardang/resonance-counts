@@ -14,16 +14,33 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "papers/r"
-EPOCH = 1797019200
-ZIP_DATE = (2026, 12, 11, 20, 0, 0)
-TEX_FILES = ("field-count.tex", "fixed-rank.tex", "main.tex")
-REPLAY_FILES = ("README.md", "check_small_flats.py", "replay.tar.gz", "review.py")
+EPOCH = 1797120000
+ZIP_DATE = (2026, 12, 13, 0, 0, 0)
+TEX_FILES = ("main.tex", "field-count.tex", "marked-contraction.tex", "fixed-rank.tex")
+REPLAY_FILES = (
+    "README.md",
+    "check_marked.py",
+    "check_marked_small.py",
+    "check_small_flats.py",
+    "dense_support.py",
+    "marked/SHA256SUMS",
+    "marked/aggregate.py",
+    "marked/control.tsv.gz",
+    "marked/inputs.tar.gz",
+    "marked/production.tsv.gz",
+    "marked/rebuild.py",
+    "marked/spot.json",
+    "replay.tar.gz",
+    "review.py",
+)
 
 
 def make_supplement():
     """Use the handoff and license texts distributed with this preprint edition."""
     members = {
+        "JOURNAL-CHECK.txt": ROOT / "packaging/journal-check.txt",
         "LICENSE": ROOT / "packaging/ancillary-license.txt",
+        "ONLINE-RESOURCE-1.txt": ROOT / "packaging/online-resource-1.txt",
         "START-HERE.txt": ROOT / "packaging/ancillary-readme.txt",
     }
     for filename in REPLAY_FILES:
@@ -63,7 +80,7 @@ def build(output):
 
         env = dict(os.environ, SOURCE_DATE_EPOCH=str(EPOCH), FORCE_SOURCE_DATE="1", TZ="UTC")
         for _ in range(3):
-            subprocess.run(["pdflatex", "-halt-on-error", "-interaction=batchmode", "main.tex"],
+            subprocess.run(["pdflatex", "-no-shell-escape", "-halt-on-error", "-interaction=batchmode", "main.tex"],
                            cwd=work, env=env, check=True)
         log = (work / "main.log").read_text(errors="replace")
         for diagnostic in ("undefined references", "undefined citations", "multiply defined",

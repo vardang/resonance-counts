@@ -12,10 +12,17 @@ import sys
 import tarfile
 import tempfile
 
+from check_marked import verify as verify_marked
+from dense_support import check as check_dense_support
+
 
 BUNDLE_SHA256 = "734a93190111fb99ee1d92c43a7bf975c295fcfe59c0e3e1eb9d57e2842bf7b6"
 WHITNEY_SHA256 = "9acb5bce9b27505e932566422c0be605b3938424068b0c96e63cd3fed53d71c5"
 PRIMES = (269, 277, 281, 293, 307, 311, 313)
+# R(1) is the two rays. R(2) through R(9) are tabulated in
+# Deza, Hao and Pournin, Sizing the White Whale, arXiv:2205.13309, Table 1.
+EARLIER_CHAMBERS = (2, 6, 32, 370, 11_292, 1_066_044, 347_326_352,
+                    419_172_756_930, 1_955_230_985_997_140)
 
 
 def require(condition, message):
@@ -61,22 +68,49 @@ def power_vector(stirling):
                        for k in range(m, 33)) for m in range(1, 33)}
 
 
-def check_typeset(source, result, fields, powers):
-    main = (source / "main.tex").read_text().replace("{,}", "")
-    geo = (source / "field-count.tex").read_text().replace("{,}", "")
-    rank = (source / "fixed-rank.tex").read_text().replace("{,}", "")
-    form = main.split(r"\chi_{10}(q)={}", 1)[1].split(r"\end{align*}", 1)[0]
+def check_polynomial(main, n, coefficients):
+    form = main.split(r"\chi_{" + str(n) + "}(q)={}", 1)[1].split(r"\end{align*}", 1)[0]
     form = re.sub(r"[\s&{}]|\\\\", "", form)
     expected = ""
-    for degree, value in zip(range(10, -1, -1), result["coefficients"]):
+    for degree, value in zip(range(n, -1, -1), coefficients):
         expected += "-" if value < 0 else "+" if expected else ""
         if abs(value) != 1 or degree == 0:
             expected += str(abs(value))
         expected += "q^" + str(degree) if degree > 1 else "q" if degree == 1 else ""
-    require(form.rstrip(".") == expected, "printed characteristic polynomial differs")
+    require(form.rstrip(".,") == expected, f"printed dimension-{n} characteristic polynomial differs")
+
+
+def check_typeset(source, result, fields, powers, marked):
+    main = (source / "main.tex").read_text().replace("{,}", "")
+    geo = (source / "field-count.tex").read_text().replace("{,}", "")
+    rank = (source / "fixed-rank.tex").read_text().replace("{,}", "")
+    for n, record in marked.items():
+        check_polynomial(main, n, record["coefficients"])
+        require(f"R({n})={record[f'R{n}']}" in re.sub(r"\s+", "", main),
+                f"printed dimension-{n} chamber count differs")
+
+    tables = re.findall(r"\\begin{table}(.*?)\\end{table}", main, re.DOTALL)
+    chamber_tables = [table for table in tables if r"\label{tab:chambers}" in table]
+    require(len(chamber_tables) == 1, "expected one chamber-count table")
+    body = re.search(r"\\midrule(.*?)\\bottomrule", chamber_tables[0], re.DOTALL)
+    require(body, "missing chamber-count table body")
+    data = re.sub(r"\\addlinespace(?:\[[^\]]*\])?", "", body.group(1))
+    rows = data.strip().split(r"\\")
+    expected_counts = (*EARLIER_CHAMBERS, marked[10]["R10"], marked[11]["R11"])
+    require(len(rows) == len(expected_counts) + 1 and not rows[-1].strip(),
+            "expected eleven rows in the chamber-count table")
+    for n, count in enumerate(expected_counts, 1):
+        row = re.fullmatch(r"\s*(\d+)\s*&\s*(\d+)\s*", rows[n - 1])
+        require(row and (int(row[1]), int(row[2])) == (n, count),
+                f"chamber-count table differs at dimension {n}")
 
     num, den = result["teaching_average"]
-    require(f"R(10)={result['R10']}" in main, "printed vertex count differs")
+    t11 = 626073967870080286005233336  # Companion threshold enumeration, an external input.
+    mean11 = Fraction(2**12 * marked[11]["R11"], t11)
+    compact = re.sub(r"\s+", "", main)
+    require(f"T(11)={t11}" in compact and
+            rf"\frac{{{mean11.numerator}}}{{{mean11.denominator}}}" in compact,
+            "printed eleven-input teaching fraction differs")
     require(r"\frac{" + str(num) + "}{" + str(den) + "}" in re.sub(r"\s+", "", main),
             "printed teaching fraction differs")
     require(str(-result["coefficients"][5]) in rank, "printed middle coefficient differs")
@@ -146,9 +180,12 @@ def run(args, scratch):
     leading = {m: a for m, a in powers.items() if m > 18 and a}
     require(leading == {20: Fraction(23, 72), 24: Fraction(-7, 48), 32: Fraction(1, 120)},
             "asymptotic expansion differs")
+    marked = verify_marked(powers, result)
+    python(packed.with_name("check_marked_small.py"))
     if args.source:
-        check_typeset(args.source, result, fields, powers)
-        print("Checked the manuscript's polynomial, power table, field table, vertex count and fraction.")
+        check_typeset(args.source, result, fields, powers, marked)
+        check_dense_support(args.source / "fixed-rank.tex")
+        print("Checked both printed polynomials, all eleven chamber counts, the power and field tables, and both teaching fractions.")
     print("Both rank-five records give the middle coefficient and the three largest bases.", flush=True)
 
     if args.mode in ("controls", "full"):
@@ -176,7 +213,7 @@ def run(args, scratch):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["quick", "controls", "rank-five", "full"])
-    parser.add_argument("--source", type=Path, help="directory containing the article's three TeX files")
+    parser.add_argument("--source", type=Path, help="directory containing the article's TeX sources")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--field-run", type=Path, help="persistent directory for the full historical field rerun")
     args = parser.parse_args()

@@ -1,4 +1,12 @@
-\section{Good reduction at the seven primes}\label{sec:reduction}
+\section{Dimension ten by finite-field interpolation}\label{sec:field}
+
+For a prime at which every set of normals keeps its rank, the value
+\(\chi_{10}(p)\) counts ordered lists of ten residues with no nonempty
+zero subset sum. I compute seven such values. The reduction in the size
+of the enumeration comes from counting signs and possible last entries
+together for a fixed unsigned prefix.
+
+\subsection{Good reduction at the seven primes}\label{sec:reduction}
 
 A prime is good if reduction modulo \(p\) preserves the ranks of all
 subsets of normals. Call \(x\in\F_p^n\) zero-sum-free if
@@ -33,9 +41,9 @@ If a set has rank \(r\) over \(\Q\), all of its minors of order
 rank. The basis extension gives the opposite inequality.
 \end{proof}
 
-\section{Counting zero-sum-free lists}\label{sec:count}
+\subsection{Counting zero-sum-free lists}\label{sec:count}
 
-\subsection{A subset-sum identity}
+\subsubsection{A subset-sum identity}
 
 For example take the unsigned prefix \((1,1)\) modulo five. Its subset
 sums, including the empty sum, are \(0,1,1,2\). Exactly two residues occur
@@ -68,7 +76,7 @@ It follows that an unsigned prefix multiset with multiplicities
 to the count in \eqref{eq:ff}. The multinomial counts orders and the
 singleton factor already counts signs.
 
-\subsection{Cyclic gaps and orbit weights}
+\subsubsection{Cyclic gaps and orbit weights}
 
 Put \(h=(p-1)/2\). The unsigned nonzero magnitudes form the cyclic
 group \(\F_p^\times/\{\pm1\}\) of order \(h\). Take discrete logarithms
@@ -91,7 +99,7 @@ when there are ties or periodic supports. The implementation multiplies
 the weights by \(\operatorname{lcm}(1,\ldots,9)=2520\) to use integer
 arithmetic.
 
-\subsection{Bitsets and pruning}
+\subsubsection{Bitsets and pruning}
 
 The initial sets for the empty prefix are \(C=\F_p\setminus\{0\}\)
 and \(U=\{0\}\). Appending a representative \(v\) gives
@@ -135,7 +143,7 @@ group order and the tail. In the independent mass calculation it casts
 the composition count before multiplying by the group order and the sum
 of multinomial weights.
 
-\section{The first three support sizes}\label{sec:small}
+\subsection{The first three support sizes}\label{sec:small}
 
 Write \(N_s(p)\) for the contribution of prefixes with \(s\) distinct
 unsigned magnitudes. For the three smallest support sizes, the following
@@ -158,8 +166,7 @@ Take \(j\) copies of one and \(k=9-j\) copies of \(t\). The subset sums
 are \(i+bt\), with \(0\le i\le j\), \(0\le b\le k\), and grid
 multiplicity \(\binom ji\binom kb\). For \(p>162\) all grid values are
 distinct except when the class of \(t\) equals a reduced ratio \(a/b\ne1\)
-with \(1\le a\le j\) and \(1\le b\le k\). To see this, difference
-two grid entries. Each ratio lies in a distinct class because the
+with \(1\le a\le j\) and \(1\le b\le k\). To see this, subtract one grid entry from another. Each ratio lies in a distinct class because the
 cross-sums and cross-differences have absolute value at most 162.
 The distinct-grid case contributes \(4(p-G)\) with \(G=(j+1)(k+1)\).
 For an exceptional ratio, the integer grid \(bi+ad\), with
@@ -237,7 +244,7 @@ flat's contribution, and the root at one determines the constant term.
 Weighting the resulting polynomial by the number of labeled partitions
 of each profile recovers the three displayed formulas.
 
-\section{Interpolation and checks}\label{sec:interpolation}
+\subsection{Interpolation and checks}\label{sec:interpolation}
 
 Monicity, the number of hyperplanes, the rank-two and rank-three formulas
 of K\"uhne \cite[Theorem~1.5]{kuhne}, and the rank-four formula of
@@ -330,5 +337,5 @@ ten-coordinate lists over \(\F_{11}\) and \(\F_{13}\), respectively,
 in agreement with the bitset worker. In dimension nine, field counts at
 \(103,107,109,113,127\) reconstructed the published polynomial and the
 count at \(131\) agreed with its prediction \cite[Theorem~1.3 and Table~1]{chroman}.
-The ordered-basis enumeration below gives the same middle coefficient
+The ordered-basis enumeration in Section~\ref{sec:rankfive} gives the same middle coefficient
 without any finite-field evaluation of \(\chi_{10}\).

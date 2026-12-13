@@ -1,0 +1,3 @@
+The quick replay with --source checks both characteristic polynomials, all
+eleven chamber counts, the field and power tables, the eight dense-support
+terms and the two specification averages against the typeset source.

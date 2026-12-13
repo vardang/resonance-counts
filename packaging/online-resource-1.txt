@@ -1,0 +1,9 @@
+Online Resource 1
+The Resonance Arrangement in Dimensions Ten and Eleven
+Vardan Grigoryants
+
+Computational records, verification scripts, worker sources and root inputs
+for the finite-field count, the rank-five formulas and the marked-contraction
+calculations. See START-HERE.txt. The accompanying software license is in
+LICENSE. The earlier dimension-ten release is archived at
+https://github.com/vardang/resonance-counts/tree/1c3c1276262efee4c952b62c29334bb5a8560df8 .

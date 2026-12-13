@@ -1,0 +1,255 @@
+\section{Computing the higher coefficients by marked contraction}\label{sec:marked}
+
+The finite-field counts of Section~\ref{sec:interpolation} determine
+\(\chi_{10}\) from its values. In dimension eleven I instead compute
+the coefficients of ranks six through ten by summing M\"obius weights.
+The same sum in dimension ten provides a comparison with interpolation
+before the method is used in dimension eleven.
+
+\subsection{Fixing a mark and averaging over its orbit}
+
+Set \(d=n+1\) and let \(P_d=\{-1,1\}^d/\{v\sim-v\}\) be the
+\(N=2^{d-1}\) projective sign vectors, with linear independence over
+\(\Q\). Choose the representative of each point with last coordinate
+one. Modulo the line of the all-ones point \(a\), the map
+\(v\mapsto ((v_d-v_i)/2)_{i<d}\) identifies the remaining points with
+the nonzero binary normals of \(\A_n\). Thus the matroid of \(\A_n\)
+is the contraction of \(P_d\) by \(a\) \cite[Section~6.3]{bek}.
+Its flats correspond to flats of \(P_d\) containing \(a\), with their
+ranks decreased by one. A flat here consists of all ground-set points
+in the span of one of its subsets.
+
+Write \(m(H)=|\mu(\varnothing,H)|\) and
+\(m_a(H)=|\mu(\{a\},H)|\) for the ordinary and marked weights of a
+flat \(H\) containing \(a\). Signed coordinate changes act transitively
+on \(P_d\), so every choice of mark gives the same polynomial. The
+Whitney formula for coefficients therefore gives
+\begin{equation}\label{eq:marked-average}
+ b_j(\A_n)=\frac1N\sum_{\rank H=j+1}\sum_{a\in H}m_a(H).
+\end{equation}
+This average permits the use of coordinate symmetries that move the
+mark while enumerating the flats.
+
+\subsection{Passing a marked weight through a cover}
+
+Write \(G\lessdot H\) when \(G\subset H\) and the ranks differ by one.
+For \(a\in H\) and \(e\in H\setminus\{a\}\), Weisner's identity in
+the interval \([\{a\},H]\), with the alternating signs of its M\"obius
+function, gives
+\[
+ m_a(H)=\sum_{\substack{a\in G\lessdot H\\e\notin G}}m_a(G).
+\]
+Indeed, group the signed M\"obius sum by the join with
+\(\operatorname{cl}\{a,e\}\). The sum over join classes below or equal
+to any \(Y\) containing \(a,e\) is
+\(\sum_{\{a\}\le F\le Y}\mu(\{a\},F)=0\), so each join class has
+sum zero by inversion. The class with join \(H\) consists of \(H\)
+and its coatoms containing \(a\) and missing \(e\).
+
+Choose a set \(E(H)\subseteq H\) of at least two points and average over
+\(e\in E(H)\setminus\{a\}\). For each incoming \(G\) containing
+\(a\), its multiplier is
+\begin{equation}\label{eq:marked-share}
+ \frac{|E(H)\setminus G|}{|E(H)|-\mathbf{1}_{a\in E(H)}}.
+\end{equation}
+The ordinary weight satisfies the corresponding recurrence with
+denominator \(|E(H)|\), by the identity in \([\varnothing,H]\).
+For example, the four projective sign points of \(P_3\) have every
+triple independent. Fix a mark \(a\) and take \(H=E(H)=P_3\).
+Exactly three two-point coatoms contain \(a\), each with marked
+weight one. Each misses two of the three eligible pivots, giving
+\(m_a(P_3)=3(2/3)=2\), the constant term of the three-line
+arrangement \(\A_2\).
+
+The choice of \(E(H)\) depends only on the destination flat and
+respects signed coordinate permutations. At a small coloop-free flat
+the worker scores its points by their histograms of projective
+Hamming distances to points of the flat, using a fixed order of the
+distance shells. It takes all maximizers, adding the entire next class
+if the maximum is unique. At a coloop-free flat with more than 48
+points it uses the entire flat. The final step always uses the entire
+flat. Marks with the same multiplier may be carried as a group.
+
+A coloop \(e\) of \(H\) is a point whose deletion lowers rank.
+When the worker selects a coloop, the coatom \(G=H\setminus\{e\}\)
+suffices. The restriction to \(H\) is the direct sum of the
+restriction to \(G\) and one coloop. The product rule for the M\"obius
+function therefore gives
+\[
+ m(H)=m(G),\qquad m_a(H)=m_a(G)\ (a\in G),\qquad m_e(H)=m(G).
+\]
+Averaging these equalities over the selected coloops accounts for all
+marks, including the one just added. This is why each chain carries
+an ordinary weight alongside its marked weights.
+
+As a check in low rank, the supplement enumerates all flats over the
+rationals for \(P_4\), \(P_5\), and a one-point deletion of \(P_5\).
+At all 3,597 pairs of a mark and a flat of rank at least two it compares
+the summed contributions with direct interval M\"obius inversion.
+For the two full configurations, contracting each possible mark gives
+the same polynomials as direct enumeration of the binary normals in
+dimensions three and four.
+
+\subsection{Starting at rank seven}
+
+I use the rank-seven catalogue and quotient enumeration of the
+threshold-arrangement computation \cite{threshold-data}. The weights
+carried on these flats now depend on a mark.
+To start \eqref{eq:marked-average} at \(j=6\), write an ordered,
+oriented basis of a rank-seven flat \(X\) as the rows of a \(7\)-by-\(d\)
+sign matrix. The distinct projective columns form a spanning support
+\(S\subseteq P_7\). Values on seven independent columns determine a
+row combination. Test the 64 projective sign choices on those columns
+and keep the choices whose remaining coordinates are also signs. The
+result is a spanning restriction \(F\) of \(P_7\) isomorphic to \(X\).
+Column orientations and repetitions preserve this restriction.
+In the seed formula below, \(m_a(F)\) and \(m(F)\) are weights in
+the lattice of the restriction \(P_7|F\), while \(W\) ranges over flats
+of the full configuration \(P_7\).
+
+All such roots use the lattice of the full
+64-point configuration \(P_7\). Its 834,900 flats can be generated
+by adjoining a point and taking linear closure at each rank. Starting
+with \(u(P_7)=1\), downward inversion gives
+\(u(W)=-\sum_{Y>W}u(Y)=\mu(W,P_7)\) at every proper flat. For each \(a\in F\) the starting weight is
+\begin{equation}\label{eq:marked-seed}
+ m_a(F)=\sum_{W\, :\, W\cap F=\{a\}}u(W).
+\end{equation}
+To see this, sum \((-1)^{|A|}\) over \(A\subseteq F\setminus\{a\}\)
+for which \(A\cup\{a\}\) spans. This is the signed top weight of the
+contraction, whose rank six gives positive sign. Replace the spanning
+indicator by \(\sum_{W\supseteq A\cup\{a\}}u(W)\) and interchange the
+sums. For each \(W\) containing \(a\), the inner alternating sum is one
+exactly when \(W\cap F=\{a\}\), and zero otherwise. The analogous
+empty-intersection sum gives the signed ordinary weight \(-m(F)\).
+Direct contraction and lower M\"obius inversion also checked all 99
+marked weights in a sample of 12 nontrivial roots.
+
+For a support of size \(s\), let \(c_1,\ldots,c_s\) be the positive
+column multiplicities, summing to \(d\), and let \(\beta(F)\) be the
+number of unordered bases of \(F\). There are \(d!/\prod_i c_i!\)
+placements and \(2^d\) column orientations. Each flat has
+\(2^7 7!\beta(F)\) ordered oriented bases. If a group of equivalent
+supports represents \(L\) labelled supports, the multiplier for its
+marked sum, including the average in \eqref{eq:marked-average}, is
+\begin{equation}\label{eq:marked-scale}
+ \frac{2^d}{2^{d-1}2^7 7!}\,
+ \frac{L}{\beta(F)}\frac{d!}{\prod_i c_i!}
+ =\frac{1}{64\cdot7!}\,\frac{L}{\beta(F)}
+       \frac{d!}{\prod_i c_i!}.
+\end{equation}
+The catalogue groups signed row-permutation orbits of supports.
+Orbit sizes supply their labelled multiplicities. A second grouping chooses another basis of sign points in the
+same row span. If its matrix of distinct columns agrees with the
+representative after column signs and a permutation, this permutation
+transports the multiplicities. Repeating each column the prescribed
+number of times then gives the same root up to signed permutations in
+the ambient space. Its marks and all extension chains are carried along,
+so the labelled support counts of these cases add in \(L\). Before rank-deficient supports are discarded, the
+catalogue checks the orbit counts by Burnside's lemma and the total
+labelled counts against \(\binom{64}{s}\). In twelve coordinates the
+resulting \(7{,}786{,}651\) grouped support and multiplicity cases
+represent \(86{,}448{,}260\) spanning orbit and multiplicity cases.
+
+\subsection{Quotient directions, reconstruction, and controls}
+
+For each visited flat \(G\), project the points outside \(G\) to the
+quotient by its span. Each occupied projective direction gives exactly
+one cover, obtained by adjoining its entire fiber to \(G\). Successive
+projections enumerate the required chains from rank seven to rank
+eleven. The geometry uses the prime 1483. For a square sign minor of
+order \(r\le12\), row subtraction gives divisibility of its determinant
+by \(2^{r-1}\). Hadamard's inequality bounds the resulting absolute
+quotient by \(r^{r/2}/2^{r-1}\le1458\). All ranks and hence the
+quotient-direction tests agree with those over \(\Q\).
+
+At a rank-ten flat \(W\) of size \(w\), write
+\(D(W)=\sum_{a\in W}m_a(W)\). For a rank-eleven cover \(U\) of size
+\(u\), the multiplier in \eqref{eq:marked-share} is \((u-w)/(u-1)\).
+Accumulate the numerator by the two flat sizes,
+\[
+ I_{w,u}=\sum_{\substack{W\lessdot U,\ \rank W=10\\
+                          |W|=w,\ |U|=u}}(u-w)D(W),
+ \qquad b_{10}(\A_n)=\frac1N\sum_{w,u}\frac{I_{w,u}}{u-1}.
+\]
+Each exterior point of \(W\) determines exactly one cover of \(W\).
+The reducer checks the row sums against
+\((N-w)\sum_{\rank W=10,\,|W|=w}D(W)\), accumulated before the final
+projection. These comparisons use the same overall scaling on both
+sides.
+
+In dimension eleven there is also a check on the total contribution
+from \(u=1024\). Eleven independent coordinate projections on the span
+of \(U\) identify its projective sign points with a subset of
+\(P_{11}\). Equality in \(|U|\le 2^{10}\) requires the remaining
+coordinate to be a linear form taking values \(\pm1\) on the entire
+sign cube. Squaring the form and comparing the pairwise sign monomials
+shows that it is a single coordinate up to sign. Thus the largest
+flats are precisely the \(2\binom{12}{2}\) signed coordinate equalities.
+Each mark lies on \(\binom{12}{2}\) of them, and contracting the mark
+in any such flat gives the dimension-ten resonance matroid. The
+normalized column must therefore contribute
+\(66\,b_{10}(\A_{10})=1{,}124{,}948{,}806{,}006{,}342{,}423{,}260\).
+The column sum agrees with this prediction from the finite-field polynomial.
+The same comparison holds at each parent size \(w\).
+In dimension ten the whole configuration \(P_{11}\) is the unique
+rank-eleven flat. In dimension eleven each of the 132 maximal-size flats
+is a copy of \(P_{11}\), so the unaveraged sum \(I_{w,1024}\) is 132 times
+its dimension-ten value. Dividing by the number of marks in each
+dimension gives the ratio \(132\cdot1024/2048=66\) for the normalized
+rows. The recorded columns have the same 144 occupied rows and satisfy
+this identity in all three residue fields.
+
+All weighted sums are accumulated modulo
+\(1{,}004{,}535{,}809\), \(754{,}974{,}721\), and
+\(1{,}224{,}736{,}769\). The denominators in the cover recurrences
+are at most \(N\), and \(\beta(F)\le\binom{64}{7}=621{,}216{,}192\),
+so all divisions in \eqref{eq:marked-share} and
+\eqref{eq:marked-scale} are valid in these fields. The no-broken-circuit
+bound gives \(b_j(\A_n)\le\binom{2^n-1}{j}\) \cite{bjorner}. For
+\(n\le11\) and \(j\le10\) this is at most \(\binom{2047}{10}\),
+less than the product of the three primes. The residues of each
+completed coefficient therefore determine it uniquely. For example,
+the dimension-eleven output records
+\((387568516,378568152,582775718)\) for the terminal sum in the displayed
+prime order. The program has already included the orbit, multiplicity
+and basis factors in these residues. Only the common denominator in
+\eqref{eq:marked-scale} remains. Multiplication of the reported
+\(b_{10}(\A_{11})\) by \(64\cdot7!=322560\) reproduces all three.
+
+Both runs use 8,192 input parts. For each part and each support size,
+the output is checked against the input inventory for the number of
+groups, support orbits, labelled supports, multiplicity cases and
+expanded orbit--multiplicity cases. The accepted records account for
+20.29 CPU hours at \(n=10\) and 12,870.75 at \(n=11\). In each
+dimension the marked sums determine \(b_6,\ldots,b_{10}\). The
+assembly uses the known formulas through rank four
+\cite{kuhne,chroman} and Theorem~\ref{thm:rankfive} at rank five.
+At \(n=10\) all eleven assembled coefficients agree with the
+finite-field polynomial. In particular its five highest-rank
+coefficients were recovered by the marked sums independently of all
+seven field evaluations. At \(n=11\), the remaining coefficient is
+\(b_{11}=\sum_{j=0}^{10}(-1)^j b_j\) by \(\chi_{11}(1)=0\).
+
+A further check of this last coefficient uses the sizes of the coatoms
+instead of the root at one. For \(n=11\), let
+\[
+ D_u=\frac{\sum_w I_{w,u}}{N(u-1)}.
+\]
+This is the total weight of the resonance coatoms with \(u-1\) atoms. Indeed,
+for a fixed mark their lifts are precisely the rank-eleven flats
+of size \(u\) containing it. All marks have the same size distribution,
+and contraction leaves one distinct atom for each other point.
+In the 2,047-atom resonance matroid, the ordinary Weisner recurrence
+at the top with all atoms eligible therefore gives
+\begin{equation}\label{eq:marked-top-check}
+ b_{11}(\A_{11})=\sum_u D_u\,\frac{2048-u}{2047}.
+\end{equation}
+Since every fraction is at most one, this bounds \(b_{11}\) by \(\sum_u D_u=b_{10}\),
+so the same three primes suffice for its reconstruction.
+In the prime order above, \eqref{eq:marked-top-check} gives the residues
+\(973945206\), \(637751042\), and \(236995624\) on the saved incidence table.
+Their lift is \(1{,}287{,}930{,}715{,}373{,}093{,}092{,}705{,}789\),
+the same unsigned constant term obtained from \(\chi_{11}(1)=0\).
+The two evaluations share the marked traversal and differ in this final
+reconstruction.

@@ -1,8 +1,7 @@
-Extract the article source and this ZIP in the same directory as main.tex.
-With Python 3.11+ on 64-bit Linux, run:
+Extract this archive beside the article's LaTeX sources. From the directory
+containing main.tex, run
 
   python3 -B resonance/review.py quick --source .
 
-The resonance/README.md guide gives dependencies and full regeneration commands.
-In those commands the original repository's papers/t or papers/r corresponds
-to the directory containing the extracted main.tex.
+Python 3.10+ with the standard library is sufficient for this check.
+The guide in resonance/README.md describes the calculations and fresh runs.

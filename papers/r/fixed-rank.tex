@@ -1,17 +1,12 @@
 \section{The fifth Whitney number in every dimension}\label{sec:rankfive}
 
-The preceding computation counts all coefficients for one arrangement.
-Here I count one coefficient for all dimensions. A basis of a rank-five
+To complete the marked computation at low rank, it remains to give the
+rank-five formula used in both dimensions. The same argument determines
+this coefficient for every \(n\). A basis of a rank-five
 flat gives a binary matrix with five rows. However many coordinates the
 ambient space has, a column of that matrix has only 31 possible nonzero
 values. Grouping coordinate positions that have equal columns is what
 makes a formula in arbitrary dimension possible.
-
-K\"uhne showed that for fixed \(d\),
-\(b_d(\A_n)\) is a linear combination of second-kind Stirling numbers
-\(\St{n+1}{k}\) with \(d+1\leq k\leq 2^d\) \cite[Theorem~1.4]{kuhne}.
-Chroman and Singhal computed the rank-four formula
-\cite[Theorem~1.4]{chroman}.
 
 \begin{theorem}\label{thm:rankfive}
 For every \(n\geq1\),
@@ -24,7 +19,9 @@ where, writing \((a)_j=a(a-1)\cdots(a-j+1)\) and \((a)_0=1\),
 \]
 The nonzero integers \(A_m\) are given in Table~\ref{tab:coefficients}.
 Equivalently, \(b_5(\A_n)=\frac1{5760}\sum_{m=1}^{32} A_m m^n\).
-At \(n=10\) this gives \(b_5(\A_{10})=4{,}069{,}629{,}234{,}363\).
+In particular,
+\(b_5(\A_{10})=4{,}069{,}629{,}234{,}363\) and
+\(b_5(\A_{11})=159{,}393{,}447{,}216{,}674\).
 \end{theorem}
 
 \begin{table}[htbp]
@@ -111,6 +108,42 @@ circuit in a fixed total order. Hence \(w(S)\leq1/d!\).
 The number of assignments to the nonzero blocks is at most
 \((2^d-1)_{k-1}\), which proves the bound.
 \end{proof}
+
+For dense supports the upper bound is attained, which gives a direct
+check on the largest coefficients.
+
+\begin{corollary}\label{cor:dense}
+Let \(d\geq2\) and \(d+1\leq k\leq2^d\). If \(k>2^d-2^{d-2}\), then
+\[
+  c_{d,k}=\frac{(2^d-1)_{k-1}}{d!}.
+\]
+\end{corollary}
+\begin{proof}
+Take any \(S\subseteq U\) of size \(k-1\). The complement of
+\(S\cup\{0\}\) in the cube has size \(2^d-k<2^{d-2}\).
+A proper linear subspace meets at most half the cube. A nonzero
+linear equation has at most one solution on each pair of vertices
+that differ only in a coordinate with nonzero coefficient. Thus \(S\) spans.
+
+For \(\alpha\in P(S)\), the polynomial
+\(f(u)=(u^{\mathsf T}\alpha)(u^{\mathsf T}\alpha-1)\) vanishes on
+\(S\cup\{0\}\). Replacing each \(u_i^2\) by \(u_i\) leaves its values
+on the cube unchanged. A nonzero multilinear polynomial of degree \(r\)
+is nonzero on at least \(2^{d-r}\) vertices. Indeed, choose a degree-\(r\)
+monomial and fix all variables outside it. Its coefficient survives
+every such restriction, and a nonzero multilinear polynomial cannot
+vanish on its entire binary cube, since its coefficients are recovered
+by inclusion--exclusion from its values there.
+Here \(r\leq2\), so the multilinearization of \(f\) must vanish identically.
+Evaluation at singletons gives \(\alpha_i\in\{0,1\}\), and evaluation
+at pairs shows that at most one coordinate equals one.
+Thus \(P(S)=\{0,e_1,\ldots,e_d\}\). Its nonzero vectors form a basis,
+so \(|\mu(S)|=1\) and \(B_{\mathrm{ord}}(S)=d!\).
+All \(\binom{2^d-1}{k-1}\) supports have this weight in~\eqref{eq:support}.
+\end{proof}
+
+At rank five Corollary~\ref{cor:dense} determines the eight coefficients
+with \(25\leq k\leq32\) without either enumeration below.
 
 \subsection{Direct enumeration by greedy bases}\label{sec:direct}
 
@@ -266,7 +299,8 @@ The leading-term estimate of Zuev and Bludov
 \]
 In the finite power expansion this fixes the coefficients at bases
 24 through 32, and therefore fixes the nine Stirling entries at
-\(24\leq k\leq32\). The two computed vectors agree with those values.
+\(24\leq k\leq32\). The two computed vectors agree with those values. For \(25\leq k\leq32\),
+Corollary~\ref{cor:dense} also gives the common value directly.
 
 
 The next surviving base in Table~\ref{tab:coefficients} is 20. Thus the
